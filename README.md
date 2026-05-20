@@ -2,6 +2,8 @@
 
 Базовый шаблон для начала новых проектов с интегрированной адаптивной системой AI-промптов и лучшими практиками разработки.
 
+**Поддерживаемые IDE:** Cursor, Windsurf, Antigravity, Claude Desktop, VS Code (Cline/Roo-Cline)
+
 ## 📋 Что включено
 
 ### 1. Адаптивная система AI-промптов
@@ -27,9 +29,23 @@
 
 ```
 prj/
+├── .cursor/                         # Cursor IDE правила
+│   └── rules/
+│       ├── karpathy-guidelines.mdc
+│       └── adaptive-ai-system.mdc
+├── .windsurf/                       # Windsurf IDE правила
+│   └── rules/
+│       ├── karpathy-guidelines.md
+│       └── adaptive-ai-system.md
+├── .antigravity/                    # Antigravity IDE правила
+│   └── rules/
+│       ├── karpathy-guidelines.md
+│       └── adaptive-ai-system.md
+├── CLAUDE.md                        # Karpathy Guidelines для Claude
+├── ADAPTIVE-AI.md                   # Adaptive AI System для Claude
 ├── adaptive-ai-prompt-system.md    # Полная документация системы (1244 строки)
 ├── README.md                        # Этот файл
-├── INTEGRATION-SUMMARY.md          # Отчет об интеграции
+├── .gitignore                       # Git ignore правила
 ├── config/                          # Конфигурационные файлы
 │   ├── mcp-context7.json           # Конфигурация MCP Context7
 │   ├── sequential-thinking.json    # Конфигурация Sequential Thinking
@@ -308,3 +324,21 @@ MIT License - свободно используйте для любых прое
 **Основано на:** Адаптивная система AI-промптов + Karpathy Guidelines
 
 **Готово к использованию!** 🎉
+
+## 🎨 Поддержка IDE
+
+Проект включает конфигурации для всех популярных AI-powered IDE:
+
+| IDE                 | Конфигурация                  | Автоприменение               | Формат   |
+| ------------------- | ----------------------------- | ---------------------------- | -------- |
+| **Cursor**          | `.cursor/rules/*.mdc`         | ✅ Да (alwaysApply: true)    | MDC      |
+| **Windsurf**        | `.windsurf/rules/*.md`        | ✅ Да                        | Markdown |
+| **Antigravity**     | `.antigravity/rules/*.md`     | ✅ Да                        | Markdown |
+| **Claude Desktop**  | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да (автоматически читает) | Markdown |
+| **VS Code (Cline)** | MCP конфигурация              | ⚙️ Требует настройки         | JSON     |
+
+**Все правила включают:**
+
+- ✅ Karpathy Guidelines (4 принципа)
+- ✅ Adaptive AI System (6 шагов)
+- ✅ Sequential Thinking (для сложных задач)

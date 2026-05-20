@@ -69,7 +69,37 @@ prj/
 
 ## 🎯 Как использовать этот шаблон
 
-### Вариант 1: Копирование для нового проекта
+### ⚠️ ВАЖНО: Удалять папки НЕ нужно!
+
+**Все конфигурационные папки (.cursor, .windsurf, .vscode и т.д.) должны оставаться в проекте.**
+
+Каждая IDE автоматически использует только свою папку и игнорирует остальные:
+
+- **Cursor** читает только `.cursor/rules/`
+- **Windsurf** читает только `.windsurf/rules/`
+- **VS Code** читает только `.vscode/settings.json`
+- **Claude Desktop** читает только `CLAUDE.md` и `ADAPTIVE-AI.md`
+- И так далее для каждой IDE
+
+**Преимущества такого подхода:**
+
+- ✅ Можно переключаться между IDE без настройки
+- ✅ Команда может использовать разные IDE
+- ✅ Все правила синхронизированы
+- ✅ Не нужно ничего настраивать при клонировании
+
+### Вариант 1: Использование как есть (рекомендуется)
+
+```bash
+# Клонируйте или скопируйте проект
+git clone https://github.com/amatjkay/adaptive-ai-starter.git my-project
+cd my-project
+
+# Откройте в любой IDE - правила применятся автоматически
+# Cursor, Windsurf, VS Code, Claude Desktop - все работает из коробки!
+```
+
+### Вариант 2: Копирование для нового проекта
 
 ```bash
 # Скопируйте всю директорию
@@ -84,20 +114,25 @@ git add .
 git commit -m "Initial commit from AI Project Starter Template"
 ```
 
-### Вариант 2: Использование как базовый шаблон
+### Вариант 3: Выборочное копирование (если нужна только одна IDE)
+
+**Только если вы уверены, что будете использовать только одну IDE:**
 
 ```bash
-# Создайте новый проект
-mkdir my-new-project
-cd my-new-project
+# Для Cursor
+cp -r .cursor/ CLAUDE.md ADAPTIVE-AI.md config/ my-project/
 
-# Скопируйте только нужные файлы
-cp c:/dev/projects/prj/adaptive-ai-prompt-system.md .
-cp -r c:/dev/projects/prj/config .
+# Для Windsurf
+cp -r .windsurf/ CLAUDE.md ADAPTIVE-AI.md config/ my-project/
 
-# Или скопируйте все
-cp -r c:/dev/projects/prj/* .
+# Для VS Code / Cline
+cp -r .vscode/ CLAUDE.md ADAPTIVE-AI.md config/ my-project/
+
+# Для Claude Desktop
+cp CLAUDE.md ADAPTIVE-AI.md config/ my-project/
 ```
+
+**Но лучше скопировать все папки - они не мешают и весят мало!**
 
 ## 🧠 Адаптивная система AI-промптов
 
@@ -338,6 +373,93 @@ node test-parallel-search.js
 - **Claude Code** - через MCP интеграцию
 - **Cursor IDE** - через .cursor/rules
 - **VS Code** - через Cline/Roo-Cline
+
+## ❓ FAQ (Часто задаваемые вопросы)
+
+### Нужно ли удалять папки других IDE?
+
+**НЕТ!** Все папки должны оставаться в проекте.
+
+Каждая IDE использует только свою конфигурацию и игнорирует остальные. Это позволяет:
+
+- Переключаться между IDE без настройки
+- Работать в команде с разными IDE
+- Клонировать проект и сразу начать работу
+
+**Размер всех конфигураций:** ~50 KB (меньше одной картинки)
+
+### Какую IDE выбрать?
+
+Все IDE поддерживают одинаковые правила. Выбирайте по предпочтениям:
+
+- **Cursor** - самая популярная, отличная интеграция с AI
+- **Windsurf** - быстрая, легковесная
+- **VS Code + Cline** - если уже используете VS Code
+- **Claude Desktop** - для работы напрямую с Claude
+- **Antigravity, Kilocode, Codex** - альтернативы с похожим функционалом
+
+### Как проверить, что правила работают?
+
+1. Откройте проект в вашей IDE
+2. Задайте AI вопрос: "Какие правила у тебя активны?"
+3. AI должен упомянуть Karpathy Guidelines и Adaptive AI System
+
+### Можно ли изменить правила?
+
+Да! Отредактируйте файлы в соответствующей папке:
+
+- Cursor: `.cursor/rules/*.mdc`
+- Windsurf: `.windsurf/rules/*.md`
+- VS Code: `.vscode/settings.json`
+- И т.д.
+
+Изменения применятся автоматически при следующем запросе к AI.
+
+### Работает ли это в существующих проектах?
+
+Да! Просто скопируйте нужные папки в корень вашего проекта:
+
+```bash
+# Скопируйте все конфигурации
+cp -r /path/to/adaptive-ai-starter/.cursor .
+cp -r /path/to/adaptive-ai-starter/.windsurf .
+cp -r /path/to/adaptive-ai-starter/.vscode .
+cp /path/to/adaptive-ai-starter/CLAUDE.md .
+cp /path/to/adaptive-ai-starter/ADAPTIVE-AI.md .
+cp -r /path/to/adaptive-ai-starter/config .
+```
+
+### Что делать, если правила не применяются?
+
+**Для Cursor:**
+
+- Проверьте, что файлы в `.cursor/rules/` имеют расширение `.mdc`
+- Убедитесь, что `alwaysApply: true` в начале файла
+
+**Для Windsurf/Antigravity:**
+
+- Файлы должны быть в `.windsurf/rules/` или `.antigravity/rules/`
+- Расширение должно быть `.md`
+
+**Для VS Code + Cline:**
+
+- Убедитесь, что расширение Cline установлено
+- Проверьте `.vscode/settings.json`
+
+**Для Claude Desktop:**
+
+- Файлы `CLAUDE.md` и `ADAPTIVE-AI.md` должны быть в корне проекта
+- Claude автоматически читает их при открытии проекта
+
+### Можно ли использовать только часть системы?
+
+Да! Система модульная:
+
+- Только Karpathy Guidelines - удалите `adaptive-ai-system.*` файлы
+- Только Adaptive AI - удалите `karpathy-guidelines.*` файлы
+- Без MCP - удалите папку `config/`
+
+Но рекомендуется использовать все компоненты вместе для максимальной эффективности.
 
 ## 📝 Лицензия
 

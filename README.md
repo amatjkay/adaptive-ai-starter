@@ -2,7 +2,7 @@
 
 Базовый шаблон для начала новых проектов с интегрированной адаптивной системой AI-промптов и лучшими практиками разработки.
 
-**Поддерживаемые IDE:** Cursor, Windsurf, Antigravity, Claude Desktop, VS Code (Cline/Roo-Cline), Kilocode
+**Поддерживаемые IDE:** Cursor, Windsurf, Antigravity, Claude Desktop, VS Code (Cline/Roo-Cline), Kilocode, Codex
 
 ## 📋 Что включено
 
@@ -44,6 +44,10 @@ prj/
 ├── .vscode/                         # VS Code / Cline настройки
 │   └── settings.json               # Конфигурация Cline
 ├── .kilocode/                       # Kilocode IDE правила
+│   └── rules/
+│       ├── karpathy-guidelines.md
+│       └── adaptive-ai-system.md
+├── .codex/                          # Codex IDE правила
 │   └── rules/
 │       ├── karpathy-guidelines.md
 │       └── adaptive-ai-system.md
@@ -364,6 +368,9 @@ MIT License - свободно используйте для любых прое
 | **Windsurf**        | `.windsurf/rules/*.md`        | ✅ Да                            | Markdown |
 | **Antigravity**     | `.antigravity/rules/*.md`     | ✅ Да                            | Markdown |
 | **Claude Desktop**  | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да (автоматически читает)     | Markdown |
+| **VS Code (Cline)** | `.vscode/settings.json`       | ✅ Да (через customInstructions) | JSON     |
+| **Kilocode**        | `.kilocode/rules/*.md`        | ✅ Да                            | Markdown |
+| **Codex**           | `.codex/rules/*.md`           | ✅ Да                            | Markdown |
 | **VS Code (Cline)** | `.vscode/settings.json`       | ✅ Да (через customInstructions) | JSON     |
 | **Kilocode**        | `.kilocode/rules/*.md`        | ✅ Да                            | Markdown |
 

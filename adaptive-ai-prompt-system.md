@@ -1339,6 +1339,27 @@ io.on('connection', (socket) => {
 2. Правила применятся автоматически
 3. Все компоненты системы активны
 
+### Codex IDE
+
+**Расположение:** `.kilocode/rules/`
+
+**Файлы:**
+
+- `karpathy-guidelines.md`
+- `adaptive-ai-system.md`
+
+**Особенности:**
+
+- ✅ Автоматическое применение
+- ✅ Markdown формат
+- ✅ Полная интеграция с системой
+
+**Установка:**
+
+1. Откройте проект в Kilocode
+2. Правила применятся автоматически
+3. Все компоненты системы активны
+
 ### Сравнительная таблица
 
 | IDE                | Конфигурация                  | Автоприменение | Формат   | MCP Support |
@@ -1349,6 +1370,7 @@ io.on('connection', (socket) => {
 | **Claude Desktop** | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да          | Markdown | ✅ Да       |
 | **VS Code**        | `.vscode/settings.json`       | ✅ Да          | JSON     | ✅ Да       |
 | **Kilocode**       | `.kilocode/rules/*.md`        | ✅ Да          | Markdown | ✅ Да       |
+| **Codex**          | `.codex/rules/*.md`           | ✅ Да          | Markdown | ✅ Да       |
 
 ### Общие компоненты
 

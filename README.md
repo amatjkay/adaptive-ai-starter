@@ -2,7 +2,7 @@
 
 Базовый шаблон для начала новых проектов с интегрированной адаптивной системой AI-промптов и лучшими практиками разработки.
 
-**Поддерживаемые IDE:** Cursor, Windsurf, Antigravity, Claude Desktop, VS Code (Cline/Roo-Cline)
+**Поддерживаемые IDE:** Cursor, Windsurf, Antigravity, Claude Desktop, VS Code (Cline/Roo-Cline), Kilocode
 
 ## 📋 Что включено
 
@@ -43,6 +43,10 @@ prj/
 │       └── adaptive-ai-system.md
 ├── .vscode/                         # VS Code / Cline настройки
 │   └── settings.json               # Конфигурация Cline
+├── .kilocode/                       # Kilocode IDE правила
+│   └── rules/
+│       ├── karpathy-guidelines.md
+│       └── adaptive-ai-system.md
 ├── CLAUDE.md                        # Karpathy Guidelines для Claude
 ├── ADAPTIVE-AI.md                   # Adaptive AI System для Claude
 ├── adaptive-ai-prompt-system.md    # Полная документация системы (1244 строки)
@@ -361,6 +365,7 @@ MIT License - свободно используйте для любых прое
 | **Antigravity**     | `.antigravity/rules/*.md`     | ✅ Да                            | Markdown |
 | **Claude Desktop**  | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да (автоматически читает)     | Markdown |
 | **VS Code (Cline)** | `.vscode/settings.json`       | ✅ Да (через customInstructions) | JSON     |
+| **Kilocode**        | `.kilocode/rules/*.md`        | ✅ Да                            | Markdown |
 
 **Все правила включают:**
 

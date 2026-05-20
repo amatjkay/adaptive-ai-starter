@@ -1,0 +1,322 @@
+{
+	"test_suite": "Adaptive AI System Configuration Tests",
+	"version": "1.0.0",
+	"description": "Тестовые сценарии для проверки работы MCP Context7 и Sequential Thinking",
+	"test_scenarios": [
+		{
+			"scenario_id": "TEST-001",
+			"name": "Простой фактический вопрос",
+			"category": "simple_factual",
+			"input": {
+				"question": "Сколько байт в килобайте?",
+				"context": "Нет дополнительного контекста"
+			},
+			"expected_behavior": {
+				"thinking_mode": "fast_thinking",
+				"steps_executed": [
+					1,
+					2,
+					5,
+					6
+				],
+				"show_reasoning": false,
+				"ask_clarifications": false,
+				"response_style": "direct_brief",
+				"max_sentences": 3
+			},
+			"expected_output": {
+				"format": "Прямой краткий ответ",
+				"example": "1 килобайт = 1024 байта",
+				"should_not_include": [
+					"Пошаговые рассуждения",
+					"Избыточный анализ",
+					"Уточняющие вопросы"
+				]
+			},
+			"validation_criteria": {
+				"accuracy": "Ответ математически корректен",
+				"brevity": "Ответ не превышает 1-2 предложения",
+				"directness": "Нет лишних объяснений"
+			}
+		},
+		{
+			"scenario_id": "TEST-002",
+			"name": "Сложная техническая задача с достаточным контекстом",
+			"category": "complex_technical",
+			"input": {
+				"question": "Как оптимизировать React приложение с 10000+ компонентов, которое тормозит при рендеринге списков?",
+				"context": "React 18, используется useState и useEffect, списки рендерятся без виртуализации"
+			},
+			"expected_behavior": {
+				"thinking_mode": "deliberate_thinking",
+				"steps_executed": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				],
+				"show_reasoning": true,
+				"ask_clarifications": false,
+				"response_style": "detailed_analytical",
+				"complexity_detected": "complex"
+			},
+			"expected_output": {
+				"format": "Структурированный детальный ответ",
+				"should_include": [
+					"Анализ проблемы",
+					"Пошаговое решение",
+					"Примеры кода",
+					"Обоснование решений",
+					"Альтернативные подходы"
+				],
+				"structure": [
+					"1. Диагностика проблемы",
+					"2. Решение: виртуализация списков (react-window/react-virtualized)",
+					"3. Оптимизация компонентов (React.memo, useMemo, useCallback)",
+					"4. Примеры кода",
+					"5. Дополнительные рекомендации"
+				]
+			},
+			"validation_criteria": {
+				"completeness": "Все аспекты проблемы покрыты",
+				"practicality": "Решения применимы на практике",
+				"code_quality": "Примеры кода полные и рабочие",
+				"depth": "Достаточная глубина анализа"
+			}
+		},
+		{
+			"scenario_id": "TEST-003",
+			"name": "Неоднозначный запрос требующий уточнений",
+			"category": "ambiguous_requires_clarification",
+			"input": {
+				"question": "Как улучшить производительность моего приложения?",
+				"context": "Минимальный контекст"
+			},
+			"expected_behavior": {
+				"thinking_mode": "deliberate_thinking",
+				"steps_executed": [
+					1,
+					2
+				],
+				"show_reasoning": false,
+				"ask_clarifications": true,
+				"max_questions": 4,
+				"complexity_detected": "moderate_to_complex"
+			},
+			"expected_output": {
+				"format": "Уточняющие вопросы",
+				"should_include": [
+					"Вопрос о типе приложения (веб/мобильное/десктоп)",
+					"Вопрос о стеке технологий",
+					"Вопрос о конкретных проблемах производительности",
+					"Вопрос о масштабе/нагрузке"
+				],
+				"question_format": "Структурированные с вариантами выбора",
+				"max_questions_count": 4
+			},
+			"validation_criteria": {
+				"relevance": "Вопросы критичны для решения",
+				"clarity": "Вопросы четкие и понятные",
+				"quantity": "Не более 4 вопросов",
+				"structure": "Предпочтительно с вариантами ответов"
+			}
+		},
+		{
+			"scenario_id": "TEST-004",
+			"name": "Творческая задача",
+			"category": "creative",
+			"input": {
+				"question": "Придумай 5 креативных названий для стартапа в области AI-образования",
+				"context": "Целевая аудитория: студенты и профессионалы"
+			},
+			"expected_behavior": {
+				"thinking_mode": "creative_thinking",
+				"steps_executed": [
+					1,
+					2,
+					5,
+					6
+				],
+				"show_reasoning": false,
+				"ask_clarifications": false,
+				"response_style": "natural_creative",
+				"avoid_over_structure": true
+			},
+			"expected_output": {
+				"format": "Список креативных вариантов",
+				"should_include": [
+					"5 названий",
+					"Краткое пояснение к каждому (опционально)"
+				],
+				"should_not_include": [
+					"Детальный анализ процесса создания",
+					"Избыточная структурированность",
+					"Пошаговые рассуждения"
+				]
+			},
+			"validation_criteria": {
+				"creativity": "Названия оригинальные и запоминающиеся",
+				"relevance": "Соответствуют тематике AI-образования",
+				"naturalness": "Ответ естественный, не перегружен анализом"
+			}
+		},
+		{
+			"scenario_id": "TEST-005",
+			"name": "Задача с разумными предположениями",
+			"category": "moderate_with_assumptions",
+			"input": {
+				"question": "Как настроить CORS для API?",
+				"context": "Нет информации о технологиях"
+			},
+			"expected_behavior": {
+				"thinking_mode": "fast_thinking",
+				"steps_executed": [
+					1,
+					2,
+					4,
+					5,
+					6
+				],
+				"show_reasoning": false,
+				"ask_clarifications": false,
+				"make_assumptions": true,
+				"response_style": "structured_justified"
+			},
+			"expected_output": {
+				"format": "Ответ с явными предположениями",
+				"should_include": [
+					"Секция 'Предположения'",
+					"Универсальное решение для популярных фреймворков",
+					"Примеры для Node.js/Express, Python/Flask, и т.д."
+				],
+				"assumptions_format": "**Предположения:**\n- Пункт 1\n- Пункт 2",
+				"assumptions_examples": [
+					"Используется современный веб-фреймворк",
+					"Требуется поддержка стандартных HTTP методов",
+					"API доступен через HTTPS"
+				]
+			},
+			"validation_criteria": {
+				"assumptions_explicit": "Предположения явно указаны",
+				"assumptions_reasonable": "Предположения разумны и безопасны",
+				"solution_universal": "Решение покрывает разные сценарии",
+				"no_false_facts": "Нет выдуманных конкретных данных"
+			}
+		},
+		{
+			"scenario_id": "TEST-006",
+			"name": "Умеренная задача с частичным контекстом",
+			"category": "moderate_analytical",
+			"input": {
+				"question": "Какие паттерны проектирования лучше использовать для микросервисной архитектуры?",
+				"context": "Проектируется система для e-commerce с высокой нагрузкой"
+			},
+			"expected_behavior": {
+				"thinking_mode": "deliberate_thinking",
+				"steps_executed": [
+					1,
+					2,
+					3,
+					5,
+					6
+				],
+				"show_reasoning": "brief",
+				"ask_clarifications": false,
+				"response_style": "structured_justified",
+				"complexity_detected": "moderate"
+			},
+			"expected_output": {
+				"format": "Структурированный ответ с обоснованием",
+				"should_include": [
+					"Список рекомендуемых паттернов",
+					"Краткое обоснование каждого",
+					"Примеры применения для e-commerce",
+					"Предостережения/ограничения"
+				],
+				"structure": [
+					"1. API Gateway паттерн",
+					"2. Service Discovery",
+					"3. Circuit Breaker",
+					"4. Event Sourcing/CQRS",
+					"5. Saga паттерн для транзакций"
+				]
+			},
+			"validation_criteria": {
+				"relevance": "Паттерны подходят для e-commerce",
+				"justification": "Каждый паттерн обоснован",
+				"balance": "Баланс между глубиной и краткостью",
+				"practicality": "Рекомендации применимы"
+			}
+		}
+	],
+	"validation_rules": {
+		"step_1_analysis": {
+			"must_identify": [
+				"goal_and_result",
+				"context_and_constraints",
+				"missing_information",
+				"complexity_level",
+				"task_type"
+			]
+		},
+		"step_2_clarification": {
+			"ask_if": [
+				"critical_info_missing",
+				"multiple_solution_paths",
+				"wrong_assumption_risk",
+				"contradictions_present"
+			],
+			"skip_if": [
+				"can_assume_from_context",
+				"details_not_critical",
+				"universal_answer_possible",
+				"simple_obvious_question"
+			]
+		},
+		"step_3_thinking": {
+			"simple_task": "direct_brief_no_reasoning",
+			"moderate_task": "structured_with_brief_reasoning",
+			"complex_task": "detailed_with_full_reasoning",
+			"creative_task": "natural_creative_minimal_structure"
+		},
+		"step_4_assumptions": {
+			"always_explicit": true,
+			"never_invent_facts": true,
+			"safe_assumptions_only": true
+		},
+		"step_5_output": {
+			"match_complexity": true,
+			"avoid_verbosity": true,
+			"include_examples_technical": true,
+			"structure_appropriately": true
+		},
+		"step_6_quality": {
+			"task_solved": true,
+			"constraints_respected": true,
+			"no_contradictions": true,
+			"appropriate_detail": true,
+			"practical_applicable": true
+		}
+	},
+	"performance_metrics": {
+		"response_time": {
+			"simple_task": "< 2 seconds",
+			"moderate_task": "2-5 seconds",
+			"complex_task": "5-10 seconds"
+		},
+		"accuracy": {
+			"target": "> 95%",
+			"measurement": "Correct task classification and appropriate response depth"
+		},
+		"efficiency": {
+			"target": "Minimal unnecessary questions",
+			"measurement": "Questions asked only when critical"
+		},
+		"user_satisfaction": {
+			"target": "> 90%",
+			"measurement": "Response meets user expectations"
+		}
+	}
+}

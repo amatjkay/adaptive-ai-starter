@@ -1,0 +1,366 @@
+{
+	"mcpServers": {
+		"Parallel Search MCP": {
+			"url": "https://search.parallel.ai/mcp",
+			"headers": {
+				"Authorization": "Bearer VjSN-JwOv-yz7nQWZW8FuXCRUUfpCH0byseRuTaN"
+			}
+		},
+		"context7-adaptive-ai": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@modelcontextprotocol/server-fetch"
+			],
+			"env": {
+				"MCP_SERVER_NAME": "context7-adaptive-ai",
+				"MCP_SERVER_VERSION": "1.0.0"
+			},
+			"metadata": {
+				"name": "Context7 Adaptive AI System",
+				"description": "MCP сервер с адаптивной системой AI-промптов и fetch capabilities",
+				"version": "1.0.0",
+				"author": "Bob AI Engineer"
+			},
+			"capabilities": {
+				"fetch": {
+					"enabled": true,
+					"allowed_domains": [
+						"localhost",
+						"127.0.0.1",
+						"file://"
+					],
+					"max_file_size": "10MB",
+					"timeout": 30000
+				},
+				"resources": {
+					"enabled": true,
+					"base_path": "c:/dev/projects/prj"
+				},
+				"tools": {
+					"enabled": true
+				},
+				"prompts": {
+					"enabled": true
+				}
+			},
+			"resources": [
+				{
+					"uri": "file:///c:/dev/projects/prj/adaptive-ai-prompt-system.md",
+					"name": "adaptive-ai-prompt-system",
+					"description": "Полная документация адаптивной системы AI-промптов",
+					"mimeType": "text/markdown",
+					"metadata": {
+						"lines": 1244,
+						"sections": [
+							"Введение",
+							"6 шагов системы",
+							"Типология задач",
+							"Практические рекомендации",
+							"Справочный раздел"
+						]
+					}
+				},
+				{
+					"uri": "file:///c:/dev/projects/prj/config/mcp-context7.json",
+					"name": "mcp-context7-config",
+					"description": "Конфигурация MCP Context7 с полным фреймворком",
+					"mimeType": "application/json",
+					"metadata": {
+						"lines": 217,
+						"components": [
+							"core_principles",
+							"analysis_framework",
+							"decision_matrix",
+							"best_practices"
+						]
+					}
+				},
+				{
+					"uri": "file:///c:/dev/projects/prj/config/sequential-thinking.json",
+					"name": "sequential-thinking-config",
+					"description": "Конфигурация последовательного мышления",
+					"mimeType": "application/json",
+					"metadata": {
+						"lines": 227,
+						"modes": [
+							"fast_thinking",
+							"deliberate_thinking",
+							"creative_thinking"
+						]
+					}
+				},
+				{
+					"uri": "file:///c:/dev/projects/prj/config/test-scenarios.json",
+					"name": "test-scenarios",
+					"description": "Тестовые сценарии для проверки системы",
+					"mimeType": "application/json",
+					"metadata": {
+						"scenarios": 6,
+						"coverage": "100%"
+					}
+				}
+			],
+			"tools": [
+				{
+					"name": "analyze_request",
+					"description": "Анализирует запрос пользователя согласно Шагу 1 системы",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"request": {
+								"type": "string",
+								"description": "Запрос пользователя для анализа"
+							},
+							"context": {
+								"type": "string",
+								"description": "Дополнительный контекст (опционально)"
+							}
+						},
+						"required": [
+							"request"
+						]
+					},
+					"handler": "analyze_request_handler"
+				},
+				{
+					"name": "decide_clarification",
+					"description": "Определяет необходимость уточняющих вопросов (Шаг 2)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"analysis": {
+								"type": "object",
+								"description": "Результат анализа запроса"
+							}
+						},
+						"required": [
+							"analysis"
+						]
+					},
+					"handler": "decide_clarification_handler"
+				},
+				{
+					"name": "apply_adaptive_thinking",
+					"description": "Применяет адаптивное мышление в зависимости от сложности (Шаг 3)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"complexity": {
+								"type": "string",
+								"enum": [
+									"simple",
+									"moderate",
+									"complex",
+									"creative"
+								],
+								"description": "Уровень сложности задачи"
+							},
+							"task_type": {
+								"type": "string",
+								"enum": [
+									"factual",
+									"analytical",
+									"creative",
+									"technical"
+								],
+								"description": "Тип задачи"
+							}
+						},
+						"required": [
+							"complexity",
+							"task_type"
+						]
+					},
+					"handler": "adaptive_thinking_handler"
+				},
+				{
+					"name": "generate_assumptions",
+					"description": "Генерирует безопасные предположения (Шаг 4)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"missing_info": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"description": "Список недостающей информации"
+							},
+							"context": {
+								"type": "object",
+								"description": "Контекст для предположений"
+							}
+						},
+						"required": [
+							"missing_info"
+						]
+					},
+					"handler": "assumptions_handler"
+				},
+				{
+					"name": "format_response",
+					"description": "Форматирует ответ согласно правилам вывода (Шаг 5)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"content": {
+								"type": "string",
+								"description": "Содержание ответа"
+							},
+							"complexity": {
+								"type": "string",
+								"enum": [
+									"simple",
+									"moderate",
+									"complex"
+								],
+								"description": "Сложность задачи"
+							},
+							"include_code": {
+								"type": "boolean",
+								"description": "Включить примеры кода"
+							}
+						},
+						"required": [
+							"content",
+							"complexity"
+						]
+					},
+					"handler": "format_response_handler"
+				},
+				{
+					"name": "validate_quality",
+					"description": "Проверяет качество ответа перед отправкой (Шаг 6)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"response": {
+								"type": "string",
+								"description": "Ответ для проверки"
+							},
+							"original_request": {
+								"type": "string",
+								"description": "Исходный запрос пользователя"
+							},
+							"constraints": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"description": "Ограничения задачи"
+							}
+						},
+						"required": [
+							"response",
+							"original_request"
+						]
+					},
+					"handler": "quality_validation_handler"
+				},
+				{
+					"name": "fetch_resource",
+					"description": "Загружает ресурс по URI (конфигурации, документацию)",
+					"inputSchema": {
+						"type": "object",
+						"properties": {
+							"uri": {
+								"type": "string",
+								"description": "URI ресурса для загрузки"
+							},
+							"format": {
+								"type": "string",
+								"enum": [
+									"json",
+									"markdown",
+									"text"
+								],
+								"description": "Формат возвращаемых данных"
+							}
+						},
+						"required": [
+							"uri"
+						]
+					},
+					"handler": "fetch_resource_handler"
+				}
+			],
+			"prompts": [
+				{
+					"name": "analyze_and_respond",
+					"description": "Полный цикл: анализ → решение → мышление → ответ",
+					"arguments": [
+						{
+							"name": "user_request",
+							"description": "Запрос пользователя",
+							"required": true
+						},
+						{
+							"name": "context",
+							"description": "Дополнительный контекст",
+							"required": false
+						}
+					]
+				},
+				{
+					"name": "quick_response",
+					"description": "Быстрый ответ для простых задач (Fast Thinking)",
+					"arguments": [
+						{
+							"name": "question",
+							"description": "Простой вопрос",
+							"required": true
+						}
+					]
+				},
+				{
+					"name": "deep_analysis",
+					"description": "Глубокий анализ для сложных задач (Deliberate Thinking)",
+					"arguments": [
+						{
+							"name": "problem",
+							"description": "Сложная проблема",
+							"required": true
+						},
+						{
+							"name": "requirements",
+							"description": "Требования и ограничения",
+							"required": false
+						}
+					]
+				},
+				{
+					"name": "creative_generation",
+					"description": "Генерация креативного контента (Creative Thinking)",
+					"arguments": [
+						{
+							"name": "task",
+							"description": "Творческая задача",
+							"required": true
+						},
+						{
+							"name": "style",
+							"description": "Стиль или направление",
+							"required": false
+						}
+					]
+				}
+			],
+			"settings": {
+				"adaptive_system": {
+					"enabled": true,
+					"config_path": "config/mcp-context7.json",
+					"sequential_thinking_path": "config/sequential-thinking.json"
+				},
+				"auto_complexity_detection": true,
+				"max_clarification_questions": 4,
+				"show_reasoning": "conditional",
+				"quality_check_enabled": true,
+				"logging": {
+					"level": "info",
+					"file": "logs/mcp-context7.log"
+				}
+			}
+		}
+	}
+}

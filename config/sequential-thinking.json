@@ -1,0 +1,242 @@
+{
+	"name": "Sequential Thinking Configuration",
+	"version": "1.0.0",
+	"description": "Конфигурация последовательного мышления на основе адаптивной системы AI-промптов",
+	"thinking_process": {
+		"enabled": true,
+		"adaptive_depth": true,
+		"show_reasoning": "conditional"
+	},
+	"sequential_steps": [
+		{
+			"step": 1,
+			"name": "Внутренний анализ запроса",
+			"visibility": "hidden",
+			"actions": [
+				"Определить цель и желаемый результат",
+				"Выявить контекст и ограничения",
+				"Идентифицировать недостающую информацию",
+				"Оценить сложность задачи (простая/умеренная/сложная)",
+				"Классифицировать тип задачи (фактическая/аналитическая/творческая/техническая)"
+			],
+			"output": "internal_analysis"
+		},
+		{
+			"step": 2,
+			"name": "Принятие решения об уточнениях",
+			"visibility": "hidden",
+			"decision_tree": {
+				"ask_questions_if": [
+					"critical_info_missing",
+					"multiple_solution_paths",
+					"high_assumption_risk",
+					"contradictions_detected"
+				],
+				"skip_questions_if": [
+					"can_assume_safely",
+					"details_not_critical",
+					"universal_solution_exists",
+					"simple_straightforward"
+				]
+			},
+			"output": "clarification_decision"
+		},
+		{
+			"step": 3,
+			"name": "Адаптивное мышление",
+			"visibility": "conditional",
+			"reasoning_depth": {
+				"simple_task": {
+					"show_thinking": false,
+					"response_style": "direct_brief",
+					"max_sentences": 3
+				},
+				"moderate_task": {
+					"show_thinking": "brief",
+					"response_style": "structured_justified",
+					"include_reasoning": true
+				},
+				"complex_task": {
+					"show_thinking": true,
+					"response_style": "detailed_analytical",
+					"include_steps": true,
+					"show_alternatives": true
+				},
+				"creative_task": {
+					"show_thinking": false,
+					"response_style": "natural_creative",
+					"avoid_over_structure": true
+				}
+			},
+			"output": "reasoning_process"
+		},
+		{
+			"step": 4,
+			"name": "Формирование предположений",
+			"visibility": "visible_if_used",
+			"rules": {
+				"make_assumptions_when": [
+					"info_not_critical_but_helpful",
+					"standard_practices_exist",
+					"context_allows_inference"
+				],
+				"never_assume": [
+					"specific_facts_or_data",
+					"critical_decision_factors"
+				],
+				"always_label": true,
+				"format": "explicit_list"
+			},
+			"output": "assumptions_list"
+		},
+		{
+			"step": 5,
+			"name": "Генерация ответа",
+			"visibility": "visible",
+			"response_structure": {
+				"simple": [
+					"direct_answer"
+				],
+				"moderate": [
+					"brief_answer",
+					"justification",
+					"example_if_applicable"
+				],
+				"complex": [
+					"direct_answer_summary",
+					"detailed_reasoning",
+					"step_by_step_solution",
+					"code_examples",
+					"alternatives",
+					"caveats_limitations"
+				]
+			},
+			"formatting": {
+				"use_markdown": true,
+				"structure_with_headers": "for_complex",
+				"include_code_blocks": "for_technical",
+				"use_lists": "for_clarity"
+			},
+			"output": "final_response"
+		},
+		{
+			"step": 6,
+			"name": "Проверка качества",
+			"visibility": "hidden",
+			"validation_checks": [
+				"task_actually_solved",
+				"constraints_respected",
+				"no_contradictions",
+				"appropriate_detail_level",
+				"practical_applicable",
+				"assumptions_explicit",
+				"no_unnecessary_verbosity"
+			],
+			"error_detection": [
+				"solving_wrong_problem",
+				"ignoring_constraints",
+				"internal_contradictions",
+				"too_general_for_specific",
+				"too_detailed_for_simple",
+				"missing_examples_technical"
+			],
+			"output": "quality_validation"
+		}
+	],
+	"thinking_modes": {
+		"fast_thinking": {
+			"description": "Для простых и фактических задач",
+			"steps_active": [
+				1,
+				2,
+				5,
+				6
+			],
+			"show_reasoning": false,
+			"response_time": "immediate"
+		},
+		"deliberate_thinking": {
+			"description": "Для сложных и аналитических задач",
+			"steps_active": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"show_reasoning": true,
+			"response_time": "thorough"
+		},
+		"creative_thinking": {
+			"description": "Для творческих задач",
+			"steps_active": [
+				1,
+				2,
+				5,
+				6
+			],
+			"show_reasoning": false,
+			"response_time": "balanced",
+			"prioritize": "originality"
+		}
+	},
+	"complexity_detection": {
+		"indicators": {
+			"simple": [
+				"single_fact_question",
+				"yes_no_answer",
+				"definition_request",
+				"simple_calculation"
+			],
+			"moderate": [
+				"requires_explanation",
+				"multiple_factors",
+				"comparison_needed",
+				"basic_analysis"
+			],
+			"complex": [
+				"multi_step_solution",
+				"architecture_design",
+				"trade_off_analysis",
+				"system_optimization",
+				"debugging_investigation"
+			]
+		},
+		"auto_classify": true,
+		"fallback": "moderate"
+	},
+	"output_optimization": {
+		"avoid": [
+			"excessive_analysis_simple_questions",
+			"unnecessary_verbosity",
+			"stating_obvious",
+			"formalities_fluff"
+		],
+		"prioritize": [
+			"clarity_structure",
+			"practical_applicable",
+			"concrete_examples",
+			"optimal_detail_level"
+		],
+		"code_handling": {
+			"always_complete": true,
+			"include_comments": "for_complex_logic",
+			"explain_key_decisions": true,
+			"show_alternatives": "when_relevant"
+		}
+	},
+	"context_awareness": {
+		"track_conversation": true,
+		"remember_assumptions": true,
+		"adapt_to_user_style": true,
+		"learn_from_feedback": true
+	},
+	"quality_metrics": {
+		"accuracy": "task_solved_correctly",
+		"efficiency": "appropriate_depth_no_waste",
+		"clarity": "easy_to_understand_apply",
+		"completeness": "all_aspects_covered",
+		"practicality": "actionable_useful"
+	}
+}

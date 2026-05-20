@@ -1220,7 +1220,124 @@ io.on('connection', (socket) => {
 - Managed сервисы: AWS AppSync, Firebase
 - Специализированные платформы: PubNub, Pusher
 
-```
+````
+
+## 🎨 Поддержка IDE
+
+Эта система интегрирована со всеми популярными AI-powered IDE:
+
+### Cursor IDE
+
+**Расположение:** `.cursor/rules/`
+
+**Файлы:**
+- `karpathy-guidelines.mdc` - принципы качественного кода
+- `adaptive-ai-system.mdc` - адаптивная система AI
+
+**Особенности:**
+- ✅ Автоматическое применение (`alwaysApply: true`)
+- ✅ Формат MDC с метаданными
+- ✅ Поддержка Sequential Thinking
+
+### Windsurf IDE
+
+**Расположение:** `.windsurf/rules/`
+
+**Файлы:**
+- `karpathy-guidelines.md`
+- `adaptive-ai-system.md`
+
+**Особенности:**
+- ✅ Автоматическое применение
+- ✅ Markdown формат
+- ✅ Полная интеграция с системой
+
+### Antigravity IDE
+
+**Расположение:** `.antigravity/rules/`
+
+**Файлы:**
+- `karpathy-guidelines.md`
+- `adaptive-ai-system.md`
+
+**Особенности:**
+- ✅ Автоматическое применение
+- ✅ Markdown формат
+- ✅ Идентичная структура с Windsurf
+
+### Claude Desktop
+
+**Расположение:** корень проекта
+
+**Файлы:**
+- `CLAUDE.md` - Karpathy Guidelines
+- `ADAPTIVE-AI.md` - Adaptive AI System
+
+**Особенности:**
+- ✅ Автоматическое чтение при открытии проекта
+- ✅ Markdown формат
+- ✅ MCP интеграция через `claude_desktop_config.json`
+
+### VS Code (Cline/Roo-Cline)
+
+**Расположение:** `.vscode/settings.json`
+
+**Конфигурация:**
+```json
+{
+  "cline.customInstructions": [
+    {
+      "name": "Karpathy Guidelines",
+      "path": "${workspaceFolder}/CLAUDE.md",
+      "enabled": true
+    },
+    {
+      "name": "Adaptive AI System",
+      "path": "${workspaceFolder}/ADAPTIVE-AI.md",
+      "enabled": true
+    }
+  ],
+  "cline.mcpServers": {
+    "context7-adaptive-ai": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    }
+  }
+}
+````
+
+**Особенности:**
+
+- ✅ Custom Instructions для автоматической загрузки правил
+- ✅ MCP Server интеграция
+- ✅ Использует те же файлы что и Claude Desktop
+
+**Установка:**
+
+1. Установите [Cline](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev) или [Roo-Cline](https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline)
+2. Откройте проект в VS Code
+3. Настройки применятся автоматически
+
+### Сравнительная таблица
+
+| IDE                | Конфигурация                  | Автоприменение | Формат   | MCP Support |
+| ------------------ | ----------------------------- | -------------- | -------- | ----------- |
+| **Cursor**         | `.cursor/rules/*.mdc`         | ✅ Да          | MDC      | ✅ Да       |
+| **Windsurf**       | `.windsurf/rules/*.md`        | ✅ Да          | Markdown | ✅ Да       |
+| **Antigravity**    | `.antigravity/rules/*.md`     | ✅ Да          | Markdown | ✅ Да       |
+| **Claude Desktop** | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да          | Markdown | ✅ Да       |
+| **VS Code**        | `.vscode/settings.json`       | ✅ Да          | JSON     | ✅ Да       |
+
+### Общие компоненты
+
+Все IDE используют:
+
+- ✅ Karpathy Guidelines (4 принципа)
+- ✅ Adaptive AI System (6 шагов)
+- ✅ Sequential Thinking (для сложных задач)
+- ✅ MCP Context7 (7 инструментов + 4 промпта)
+
+---
 
 ---
 
@@ -1240,4 +1357,7 @@ io.on('connection', (socket) => {
 **Версия:** 1.0
 **Дата создания:** 2026-05-20
 **Язык:** Русский
+
+```
+
 ```

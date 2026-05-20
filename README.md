@@ -41,6 +41,8 @@ prj/
 │   └── rules/
 │       ├── karpathy-guidelines.md
 │       └── adaptive-ai-system.md
+├── .vscode/                         # VS Code / Cline настройки
+│   └── settings.json               # Конфигурация Cline
 ├── CLAUDE.md                        # Karpathy Guidelines для Claude
 ├── ADAPTIVE-AI.md                   # Adaptive AI System для Claude
 ├── adaptive-ai-prompt-system.md    # Полная документация системы (1244 строки)
@@ -151,18 +153,41 @@ cp -r c:/dev/projects/prj/* .
 
 ### Для VS Code (Cline/Roo-Cline)
 
-Добавьте в настройки расширения:
+Конфигурация уже включена в `.vscode/settings.json`:
 
 ```json
 {
-    "mcpServers": {
+    "cline.customInstructions": [
+        {
+            "name": "Karpathy Guidelines",
+            "path": "${workspaceFolder}/CLAUDE.md",
+            "enabled": true
+        },
+        {
+            "name": "Adaptive AI System",
+            "path": "${workspaceFolder}/ADAPTIVE-AI.md",
+            "enabled": true
+        }
+    ],
+    "cline.mcpServers": {
         "context7-adaptive-ai": {
             "command": "npx",
-            "args": ["-y", "@modelcontextprotocol/server-fetch"]
+            "args": ["-y", "@modelcontextprotocol/server-fetch"],
+            "env": {
+                "MCP_SERVER_NAME": "context7-adaptive-ai",
+                "MCP_SERVER_VERSION": "1.0.0"
+            }
         }
     }
 }
 ```
+
+**Как использовать:**
+
+1. Откройте проект в VS Code
+2. Установите расширение [Cline](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev) или [Roo-Cline](https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline)
+3. Настройки применятся автоматически
+4. Правила из `CLAUDE.md` и `ADAPTIVE-AI.md` будут активны
 
 ## 🧪 Тестирование
 
@@ -329,13 +354,13 @@ MIT License - свободно используйте для любых прое
 
 Проект включает конфигурации для всех популярных AI-powered IDE:
 
-| IDE                 | Конфигурация                  | Автоприменение               | Формат   |
-| ------------------- | ----------------------------- | ---------------------------- | -------- |
-| **Cursor**          | `.cursor/rules/*.mdc`         | ✅ Да (alwaysApply: true)    | MDC      |
-| **Windsurf**        | `.windsurf/rules/*.md`        | ✅ Да                        | Markdown |
-| **Antigravity**     | `.antigravity/rules/*.md`     | ✅ Да                        | Markdown |
-| **Claude Desktop**  | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да (автоматически читает) | Markdown |
-| **VS Code (Cline)** | MCP конфигурация              | ⚙️ Требует настройки         | JSON     |
+| IDE                 | Конфигурация                  | Автоприменение                   | Формат   |
+| ------------------- | ----------------------------- | -------------------------------- | -------- |
+| **Cursor**          | `.cursor/rules/*.mdc`         | ✅ Да (alwaysApply: true)        | MDC      |
+| **Windsurf**        | `.windsurf/rules/*.md`        | ✅ Да                            | Markdown |
+| **Antigravity**     | `.antigravity/rules/*.md`     | ✅ Да                            | Markdown |
+| **Claude Desktop**  | `CLAUDE.md`, `ADAPTIVE-AI.md` | ✅ Да (автоматически читает)     | Markdown |
+| **VS Code (Cline)** | `.vscode/settings.json`       | ✅ Да (через customInstructions) | JSON     |
 
 **Все правила включают:**
 
